@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101c16">
+  <title>WILDEX — Guardians of the Green</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-label="WILDEX jungle survival game">
+    <canvas id="world" aria-label="Jungle game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildex home"><span class="brand-mark">W</span><span>WILDE<span class="brand-x">X</span><small>GUARDIANS OF THE GREEN</small></span></a>
+      <div class="chapter"><span class="live-dot"></span><span>WESTERN GHATS</span><i></i><span id="weather">MONSOON · 14:32</span></div>
+      <div class="top-actions"><button id="mapToggle" class="icon-btn" title="Toggle map" aria-label="Toggle map">⌖</button><button id="soundToggle" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">♫</button><button id="pauseBtn" class="icon-btn" title="Pause" aria-label="Pause game">Ⅱ</button></div>
+    </header>
+    <section class="mission-card" id="missionCard">
+      <div class="mission-eyebrow"><span class="mission-icon">✳</span> FIELD ASSIGNMENT <span class="mission-id" id="missionId">01 / 05</span></div>
+      <h1 id="missionTitle">A CALL IN THE CANOPY</h1>
+      <p id="missionText">The monitoring station has gone dark. Find the frightened elephant calf near the old ranger post.</p>
+      <div class="mission-progress"><div class="progress-track"><span id="progressFill"></span></div><span id="progressLabel">0 / 1</span></div>
+      <div class="objective"><span class="objective-pulse"></span><span id="objectiveText">LOCATE THE ELEPHANT CALF</span></div>
+    </section>
+    <div class="coordinates"><span class="coord-icon">⌖</span><span id="coords">12° 04' N &nbsp; 76° 32' E</span><span class="coord-sep">/</span><span id="elevation">ELEV. 842 M</span></div>
+    <aside class="map-panel" id="mapPanel"><div class="map-head"><span>FIELD MAP</span><span class="map-live">LIVE</span></div><canvas id="minimap" width="180" height="142"></canvas><div class="map-legend"><span><b class="legend-player"></b>RAZA</span><span><b class="legend-objective"></b>OBJECTIVE</span></div></aside>
+    <div class="status-row"><div class="status-pill"><span class="status-symbol">♥</span><span class="status-label">VITALS</span><span class="vital-bars"><i></i><i></i><i></i><i></i><i></i></span></div><div class="status-pill"><span class="status-symbol leaf">◈</span><span class="status-label">SUPPLIES</span><span id="supplyCount">02</span></div><div class="status-pill"><span class="status-symbol">◷</span><span id="timeReadout">14:32</span></div></div>
+    <div class="interaction" id="interaction"><span class="keycap">E</span><span id="interactionText">INTERACT</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="mobile-controls" id="mobileControls"><button class="move up" data-dir="up" aria-label="Move up">▲</button><button class="move left" data-dir="left" aria-label="Move left">◀</button><button class="move down" data-dir="down" aria-label="Move down">▼</button><button class="move right" data-dir="right" aria-label="Move right">▶</button><button class="action-touch" id="touchAction">E</button></div>
+    <div class="intro-screen" id="introScreen">
+      <div class="intro-art"><div class="intro-sun"></div><span class="art-label">NILGIRI BIOSPHERE RESERVE · 06:18 AM</span><div class="art-tree art-tree-a"></div><div class="art-tree art-tree-b"></div><div class="art-tree art-tree-c"></div><div class="art-mist"></div></div>
+      <div class="intro-content"><div class="intro-kicker"><span></span> AN OPEN-WORLD WILDLIFE ADVENTURE</div><div class="intro-logo">WILDE<span>X</span></div><div class="intro-subtitle">THE FOREST IS CALLING.</div><p>When the wild goes quiet, one ranger must listen.<br>Enter the Western Ghats. Protect what cannot speak.</p><div class="intro-meta"><span><b>01</b> RANGER RAZA</span><span><b>02</b> A SANCTUARY IN PERIL</span><span><b>03</b> YOUR CHOICES MATTER</span></div><button id="beginBtn" class="begin-btn"><span>BEGIN YOUR PATROL</span><b>↗</b></button><div class="controls-hint">WASD / ARROWS TO MOVE <i>·</i> E TO INTERACT <i>·</i> SHIFT TO SPRINT</div></div>
+    </div>
+    <div class="pause-screen hidden" id="pauseScreen"><div class="pause-box"><div class="eyebrow">FIELD PAUSED</div><h2>Take a breath,<br><em>Ranger.</em></h2><p>The forest will be here when you're ready.</p><button id="resumeBtn" class="begin-btn"><span>RETURN TO THE WILD</span><b>↗</b></button><div class="pause-note">WASD / ARROWS TO MOVE &nbsp; · &nbsp; E TO INTERACT</div></div></div>
+    <div class="ending-screen hidden" id="endingScreen"><div class="ending-box"><div class="ending-seal">✳</div><div class="eyebrow">SANCTUARY SECURED · WESTERN GHATS</div><h2>The forest<br>breathes again.</h2><p>SHER is free. The calf is safe. Every living thing in this sanctuary has a chance because you chose to protect it.</p><blockquote>A TRUE HERO DOES NOT RULE THE JUNGLE.<br><strong>HE PROTECTS IT.</strong></blockquote><button id="restartBtn" class="begin-btn"><span>WALK THE FOREST AGAIN</span><b>↗</b></button></div></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
